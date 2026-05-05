@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Scroll | By Bawey</title>
+    <style>
+        /* CSS: Modern & Sexy UI */
+        :root {
+            --bg: #0a0a0c;
+            --card: #16161a;
+            --neon: #00ffcc;
+            --text: #ffffff;
+            --accent: #ff007a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Moving Headline Animation */
+        .marquee {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            white-space: nowrap;
+            overflow: hidden;
+            position: absolute;
+            top: 0;
+            padding: 10px 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 0 20px var(--accent);
+        }
+
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* Main Card */
+        .card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid #333;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+
+        /* Your Photo Style */
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--neon);
+            margin-bottom: 15px;
+            object-fit: cover;
+            box-shadow: 0 0 15px var(--neon);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--neon);
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-bottom: 25px;
+        }
+
+        .task-display {
+            min-height: 80px;
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            font-size: 1.1rem;
+            border-left: 4px solid var(--neon);
+        }
+
+        button {
+            background: var(--neon);
+            color: black;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--neon);
+        }
+
+        .insta-btn {
+            margin-top: 15px;
+            display: block;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="marquee">
+        <span>Follow @bawey_jh01 on Instagram for more amazing sites & tech hacks! 🔥 Check out my GitHub for more projects! 🚀</span>
+    </div>
+
+    <div class="card">
+        <img src="1777973282001.jpg" alt="Bawey" class="profile-img">
+        
+        <h1>Anti-Scroll</h1>
+        <p class="subtitle">Stop doomscrolling. Complete a real mission.</p>
+
+        <div class="task-display" id="taskBox">
+            Ready to break the loop? Click below.
+        </div>
+
+        <button onclick="newTask()">GET MISSION</button>
+        
+        <a href="https://instagram.com/bawey_jh01" class="insta-btn">Connect with me on Insta →</a>
+    </div>
+
+    <script>
+        const missions = [
+            "Apne wallet se purane bills bahar nikalo.",
+            "Apne phone ki screen ko saaf kapde se chamkao.",
+            "1 minute tak plank karne ki koshish karo.",
+            "Mirror mein dekh kar khud ko High Five do.",
+            "Ulte haath se apna naam likho.",
+            "Ek paper lo aur uska plane bana kar udaao.",
+            "Agle 2 min tak sirf English mein socho.",
+            "Phone se ek faltu photo delete karo.",
+            "Khidki se bahar 3 nayi cheezein dhoondo.",
+            "Ghar mein kisi se pucho: 'Aaj ka din kaisa raha?'",
+            "100 se 0 tak ulti ginti karo 7-7 ke gap mein.",
+            "Phone ko 5 min ke liye Do Not Disturb par daal do.",
+            "Paani ka ek glass sukoon se piyo.",
+            "Apne shoes organize karo.",
+            "Agli baar paani guth-guth karke piyo.",
+            "Apne favorite gaane ki 2 lines gungunao.",
+            "Apne bed ki sheet theek karo (Achievement!).",
+            "Aankhein band karke 10 lambi saansein lo.",
+            "Kisi purane dost ko 'Kaisa hai?' message karo.",
+            "Bahar jaakar 2 min taazi hawa khao.",
+            "Apne aaj ke 3 goals ek paper par likho.",
+            "Utho aur 5 baar jump karo (Reset!).",
+            "Fridge check karo kuch healthy hai kya?",
+            "20 baar palkein jhapkao (Eye rest).",
+            "1 min tak bina palke jhapkaye kisi cheez ko dekho.",
+            "Yaad karo kal breakfast mein kya khaya tha?"
+        ];
+
+        function newTask() {
+            const taskBox = document.getElementById('taskBox');
+            const random = Math.floor(Math.random() * missions.length);
+            
+            // Animation effect
+            taskBox.style.opacity = 0;
+            setTimeout(() => {
+                taskBox.innerText = missions[random];
+                taskBox.style.opacity = 1;
+                taskBox.style.color = "#00ffcc";
+            }, 200);
+        }
+    </script>
+</body>
+</html>
